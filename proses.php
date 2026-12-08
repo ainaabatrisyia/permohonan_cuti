@@ -55,13 +55,28 @@ $result = $conn->query($sql);
 echo "<h2>Senarai Permohonan Cuti</h2>";
 
 if ($result->num_rows > 0) {
+
+    echo "<table border='1' cellpadding='10'>";
+    echo "<tr>
+            <th>Nama</th>
+            <th>No Pendaftaran</th>
+            <th>Kelas</th>
+            <th>Tarikh Cuti</th>
+            <th>Sebab</th>
+          </tr>";
+
     while ($row = $result->fetch_assoc()) {
-        echo "Nama: " . $row['nama'] . "<br>";
-        echo "No Pendaftaran: " . $row['no_pendaftaran'] . "<br>";
-        echo "Kelas: " . $row['kelas'] . "<br>";
-        echo "Tarikh Cuti: " . $row['tarikh_cuti'] . "<br>";
-        echo "Sebab: " . $row['sebab'] . "<br><hr>";
+        echo "<tr>";
+        echo "<td>" . $row['nama'] . "</td>";
+        echo "<td>" . $row['no_pendaftaran'] . "</td>";
+        echo "<td>" . $row['kelas'] . "</td>";
+        echo "<td>" . $row['tarikh_cuti'] . "</td>";
+        echo "<td>" . $row['sebab'] . "</td>";
+        echo "</tr>";
     }
+
+    echo "</table>";
+
 } else {
     echo "Tiada rekod permohonan.";
 }
