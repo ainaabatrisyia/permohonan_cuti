@@ -26,6 +26,7 @@
 
     </div>
 
+    <form action="proses.php" method="POST">
     <h2 class="text-center mb-4">
         Borang Permohonan Cuti
     </h2>
@@ -94,7 +95,7 @@
 
 </div>
 
-
+</form>
 </div>
 
 </body>
