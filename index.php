@@ -42,6 +42,19 @@
 </div>
 
 
+<div class="mb-3">
+
+    <label class="form-label">No. Pendaftaran</label>
+
+    <input type="text"
+           name="no_pendaftaran"
+           class="form-control"
+           placeholder="Masukkan nombor pendaftaran">
+
+</div>
+
+
+
 </div>
 
 </body>
