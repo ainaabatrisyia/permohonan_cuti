@@ -54,6 +54,17 @@
 </div>
 
 
+<div class="mb-3">
+
+    <label class="form-label">Kelas</label>
+
+    <input type="text"
+           name="kelas"
+           class="form-control"
+           placeholder="Contoh: DIT4C">
+
+</div>
+
 
 </div>
 
