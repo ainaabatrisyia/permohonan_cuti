@@ -75,6 +75,17 @@
 
 </div>
 
+<div class="mb-3">
+
+    <label class="form-label">Sebab Permohonan</label>
+
+    <textarea name="sebab"
+              class="form-control"
+              rows="4"
+              placeholder="Nyatakan sebab permohonan cuti"></textarea>
+
+</div>
+
 
 </div>
 
