@@ -30,6 +30,18 @@
         Borang Permohonan Cuti
     </h2>
 
+<div class="mb-3">
+
+    <label class="form-label">Nama Pemohon</label>
+
+    <input type="text"
+           name="nama"
+           class="form-control"
+           placeholder="Masukkan nama pemohon">
+
+</div>
+
+
 </div>
 
 </body>
