@@ -34,7 +34,11 @@ setcookie(
     time() + (86400 * 30),
     '/'
 );
+$conn = new mysqli("localhost", "root", "", "db_permohonan");
 
+if ($conn->connect_error) {
+    die("Sambungan MySQL gagal: " . $conn->connect_error);
+}
 
 
 ?>
