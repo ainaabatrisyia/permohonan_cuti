@@ -38,7 +38,8 @@
     <input type="text"
            name="nama"
            class="form-control"
-           placeholder="Masukkan nama pemohon">
+           placeholder="Masukkan nama pemohon"
+            required>
 
 </div>
 
@@ -50,7 +51,8 @@
     <input type="text"
            name="no_pendaftaran"
            class="form-control"
-           placeholder="Masukkan nombor pendaftaran">
+           placeholder="Masukkan nombor pendaftaran"
+                  required>
 
 </div>
 
@@ -62,7 +64,8 @@
     <input type="text"
            name="kelas"
            class="form-control"
-           placeholder="Contoh: DIT4C">
+           placeholder="Contoh: DIT4C"
+           required>
 
 </div>
 
@@ -72,7 +75,8 @@
 
     <input type="date"
            name="tarikh_cuti"
-           class="form-control">
+           class="form-control"
+           required>
 
 </div>
 
@@ -83,7 +87,8 @@
     <textarea name="sebab"
               class="form-control"
               rows="4"
-              placeholder="Nyatakan sebab permohonan cuti"></textarea>
+              placeholder="Nyatakan sebab permohonan cuti"
+              required></textarea>
 
 </div>
 
