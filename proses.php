@@ -49,6 +49,15 @@ if ($conn->query($sql) === TRUE) {
 } else {
     echo "Ralat: " . $conn->error;
 }
+$sql = "UPDATE permohonan 
+SET kelas = '$kelas'
+WHERE nama = '$nama'";
+
+if ($conn->query($sql) === TRUE) {
+    echo "Data berjaya dikemaskini!";
+} else {
+    echo "Ralat kemaskini: " . $conn->error;
+}
 $sql = "SELECT * FROM permohonan";
 $result = $conn->query($sql);
 
