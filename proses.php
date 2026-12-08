@@ -19,6 +19,22 @@ $_SESSION['permohonan'] = [
     'sebab' => $sebab
 ];
 
+// Simpan data dalam Cookies selama 30 hari
+$cookieData = [
+    'nama' => $nama,
+    'no_pendaftaran' => $no_pendaftaran,
+    'kelas' => $kelas,
+    'tarikh_cuti' => $tarikh_cuti,
+    'sebab' => $sebab
+];
+
+setcookie(
+    'permohonan',
+    json_encode($cookieData),
+    time() + (86400 * 30),
+    '/'
+);
+
 
 
 ?>
