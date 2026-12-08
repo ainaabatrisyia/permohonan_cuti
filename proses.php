@@ -49,7 +49,22 @@ if ($conn->query($sql) === TRUE) {
 } else {
     echo "Ralat: " . $conn->error;
 }
+$sql = "SELECT * FROM permohonan";
+$result = $conn->query($sql);
 
+echo "<h2>Senarai Permohonan Cuti</h2>";
+
+if ($result->num_rows > 0) {
+    while ($row = $result->fetch_assoc()) {
+        echo "Nama: " . $row['nama'] . "<br>";
+        echo "No Pendaftaran: " . $row['no_pendaftaran'] . "<br>";
+        echo "Kelas: " . $row['kelas'] . "<br>";
+        echo "Tarikh Cuti: " . $row['tarikh_cuti'] . "<br>";
+        echo "Sebab: " . $row['sebab'] . "<br><hr>";
+    }
+} else {
+    echo "Tiada rekod permohonan.";
+}
 $conn->close();
 
 ?>
