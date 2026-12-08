@@ -9,6 +9,22 @@
 </head>
 <body>
     <div class="container mt-5">
+    
+    <div class="d-flex justify-content-end gap-2 mb-4">
+
+        <button type="button" class="btn btn-primary">
+            Session
+        </button>
+
+        <button type="button" class="btn btn-secondary">
+            Cookies
+        </button>
+
+        <button type="button" class="btn btn-success">
+            MySQL
+        </button>
+
+    </div>
 
     <h2 class="text-center mb-4">
         Borang Permohonan Cuti
