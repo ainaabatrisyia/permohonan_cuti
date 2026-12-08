@@ -65,6 +65,16 @@
 
 </div>
 
+<div class="mb-3">
+
+    <label class="form-label">Tarikh Cuti</label>
+
+    <input type="date"
+           name="tarikh_cuti"
+           class="form-control">
+
+</div>
+
 
 </div>
 
