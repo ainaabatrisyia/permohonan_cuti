@@ -39,6 +39,17 @@ $conn = new mysqli("localhost", "root", "", "db_permohonan");
 if ($conn->connect_error) {
     die("Sambungan MySQL gagal: " . $conn->connect_error);
 }
+$sql = "INSERT INTO permohonan 
+(nama, no_pendaftaran, kelas, tarikh_cuti, sebab)
+VALUES 
+('$nama', '$no_pendaftaran', '$kelas', '$tarikh_cuti', '$sebab')";
 
+if ($conn->query($sql) === TRUE) {
+    echo "Data berjaya disimpan!";
+} else {
+    echo "Ralat: " . $conn->error;
+}
+
+$conn->close();
 
 ?>
