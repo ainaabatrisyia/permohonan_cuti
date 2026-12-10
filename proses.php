@@ -1,6 +1,5 @@
 
 <?php
-
 session_start();
 
 // Sambungan MySQL
@@ -43,16 +42,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ];
 
     // Simpan dalam Cookies selama 30 hari
-    $cookieData = $_SESSION['permohonan'];
-
     setcookie(
         'permohonan',
-        json_encode($cookieData),
+        json_encode($_SESSION['permohonan']),
         time() + (86400 * 30),
         '/'
     );
 
-    // INSERT data ke MySQL
+    // Simpan data dalam MySQL
     $stmt = $conn->prepare(
         "INSERT INTO permohonan
         (nama, no_pendaftaran, kelas, tarikh_cuti, sebab)
@@ -68,78 +65,109 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $sebab
     );
 
-    $stmt->execute();
-    $stmt->close();
+    if (!$stmt->execute()) {
+        die("Gagal menyimpan data: " . $stmt->error);
+    }
 
-    // Redirect untuk mengelakkan penghantaran semula apabila refresh
+    $stmt->close();
+    $conn->close();
+
+    // Paparkan halaman berjaya
     header("Location: proses.php?status=success");
     exit;
 }
 
-// SELECT data daripada MySQL
-$sql = "SELECT * FROM permohonan";
-$result = $conn->query($sql);
+$conn->close();
 
+// Semak status permohonan
+if (
+    !isset($_GET['status']) ||
+    $_GET['status'] !== 'success' ||
+    !isset($_SESSION['permohonan'])
+) {
+    header("Location: index.php");
+    exit;
+}
+
+// Ambil data Session
+$data = $_SESSION['permohonan'];
+
+function papar($maklumat) {
+    return htmlspecialchars($maklumat, ENT_QUOTES, 'UTF-8');
+}
 ?>
 
 <!DOCTYPE html>
 <html lang="ms">
+
 <head>
     <meta charset="UTF-8">
-    <title>Senarai Permohonan Cuti</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Permohonan Berjaya</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
 
-<?php
-if (isset($_GET['status']) && $_GET['status'] === 'success') {
-    echo "<p>Data berjaya disimpan!</p>";
-}
-?>
+<body class="bg-light">
 
-<h2>Senarai Permohonan Cuti</h2>
+<div class="container mt-5">
 
-<table border="1" cellpadding="10">
+    <div class="card shadow-sm mx-auto"
+         style="max-width: 600px;">
 
-<tr>
-    <th>Nama</th>
-    <th>No Pendaftaran</th>
-    <th>Kelas</th>
-    <th>Tarikh Cuti</th>
-    <th>Sebab</th>
-</tr>
+        <div class="card-body text-center p-4">
 
-<?php
+            <h2 class="text-success fw-bold">
+                Permohonan Berjaya!
+            </h2>
 
-if ($result->num_rows > 0) {
+            <p>
+                Terima kasih kerana membuat permohonan.
+            </p>
 
-    while ($row = $result->fetch_assoc()) {
+            <hr>
 
-        echo "<tr>";
+            <div class="text-center">
 
-        echo "<td>" . htmlspecialchars($row['nama']) . "</td>";
-        echo "<td>" . htmlspecialchars($row['no_pendaftaran']) . "</td>";
-        echo "<td>" . htmlspecialchars($row['kelas']) . "</td>";
-        echo "<td>" . htmlspecialchars($row['tarikh_cuti']) . "</td>";
-        echo "<td>" . htmlspecialchars($row['sebab']) . "</td>";
+                <p>
+                    <strong>Nama:</strong>
+                    <?= papar($data['nama']); ?>
+                </p>
 
-        echo "</tr>";
-    }
+                <p>
+                    <strong>No. Pendaftaran:</strong>
+                    <?= papar($data['no_pendaftaran']); ?>
+                </p>
 
-} else {
+                <p>
+                    <strong>Kelas:</strong>
+                    <?= papar($data['kelas']); ?>
+                </p>
 
-    echo "<tr><td colspan='5'>Tiada rekod permohonan.</td></tr>";
+                <p>
+                    <strong>Tarikh Cuti:</strong>
+                    <?= papar($data['tarikh_cuti']); ?>
+                </p>
 
-}
+                <p>
+                    <strong>Sebab Permohonan:</strong>
+                    <?= papar($data['sebab']); ?>
+                </p>
 
-$conn->close();
+            </div>
 
-?>
+            <hr>
 
-</table>
+            <a href="index.php" class="btn btn-primary">
+                Kembali ke Borang
+            </a>
 
-<br>
+        </div>
 
-<a href="index.php">Kembali ke Borang Permohonan</a>
+    </div>
+
+</div>
 
 </body>
 </html>
