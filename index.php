@@ -1,9 +1,13 @@
 
 <?php
 
-$berjaya = false;
+session_start();
 
-$data = [
+// Semak status permohonan
+$berjaya = isset($_GET['status']) && $_GET['status'] === 'success';
+
+// Ambil data daripada Session
+$data = $_SESSION['permohonan'] ?? [
     'nama' => '',
     'no_pendaftaran' => '',
     'kelas' => '',
@@ -11,11 +15,13 @@ $data = [
     'sebab' => ''
 ];
 
+// Fungsi keselamatan paparan
 function papar($teks)
 {
     return htmlspecialchars($teks ?? '', ENT_QUOTES, 'UTF-8');
 }
 
+// Paparkan borang atau permohonan berjaya
 require 'borang.view.php';
 
 ?>
