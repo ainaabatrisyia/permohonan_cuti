@@ -1,5 +1,6 @@
 
 <?php
+
 session_start();
 
 // Sambungan MySQL
@@ -32,7 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         die("Sila lengkapkan semua maklumat.");
     }
 
-    // Simpan  Session
+    // Simpan dalam Session
     $_SESSION['permohonan'] = [
         'nama' => $nama,
         'no_pendaftaran' => $no_pendaftaran,
@@ -49,7 +50,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         '/'
     );
 
-    // Simpan data dalam MySQL
+    // INSERT data ke MySQL
     $stmt = $conn->prepare(
         "INSERT INTO permohonan
         (nama, no_pendaftaran, kelas, tarikh_cuti, sebab)
@@ -72,102 +73,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt->close();
     $conn->close();
 
-    // Paparkan halaman berjaya
-    header("Location: proses.php?status=success");
+    // Redirect ke index.php
+    header("Location: index.php?status=success");
     exit;
 }
 
 $conn->close();
 
-// Semak status permohonan
-if (
-    !isset($_GET['status']) ||
-    $_GET['status'] !== 'success' ||
-    !isset($_SESSION['permohonan'])
-) {
-    header("Location: index.php");
-    exit;
-}
+header("Location: index.php");
+exit;
 
-// Ambil data Session
-$data = $_SESSION['permohonan'];
-
-function papar($maklumat) {
-    return htmlspecialchars($maklumat, ENT_QUOTES, 'UTF-8');
-}
 ?>
-
-<!DOCTYPE html>
-<html lang="ms">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Permohonan Berjaya</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-
-<body class="bg-light">
-
-<div class="container mt-5">
-
-    <div class="card shadow-sm mx-auto"
-         style="max-width: 600px;">
-
-        <div class="card-body text-center p-4">
-
-            <h2 class="text-success fw-bold">
-                Permohonan Berjaya!
-            </h2>
-
-            <p>
-                Terima kasih kerana membuat permohonan.
-            </p>
-
-            <hr>
-
-            <div class="text-center">
-
-                <p>
-                    <strong>Nama:</strong>
-                    <?= papar($data['nama']); ?>
-                </p>
-
-                <p>
-                    <strong>No. Pendaftaran:</strong>
-                    <?= papar($data['no_pendaftaran']); ?>
-                </p>
-
-                <p>
-                    <strong>Kelas:</strong>
-                    <?= papar($data['kelas']); ?>
-                </p>
-
-                <p>
-                    <strong>Tarikh Cuti:</strong>
-                    <?= papar($data['tarikh_cuti']); ?>
-                </p>
-
-                <p>
-                    <strong>Sebab Permohonan:</strong>
-                    <?= papar($data['sebab']); ?>
-                </p>
-
-            </div>
-
-            <hr>
-
-            <a href="index.php" class="btn btn-primary">
-                Kembali ke Borang
-            </a>
-
-        </div>
-
-    </div>
-
-</div>
-
-</body>
-</html>
