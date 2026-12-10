@@ -1,86 +1,167 @@
 
-<div class="mx-auto" style="max-width: 750px;">
+<!DOCTYPE html>
+<html lang="ms">
 
-    <h2 class="text-center mb-4 fw-bold">
-        BORANG PERMOHONAN CUTI
-    </h2>
+<head>
 
-    <div class="card shadow-sm">
+    <title>Borang Permohonan Pelajar</title>
 
-        <div class="card-body p-4">
+    <meta charset="UTF-8">
 
-            <form action="proses.php" method="POST">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-                <div class="mb-3">
-                    <label class="form-label">
-                        Nama Pemohon
-                    </label>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-                    <input type="text"
-                           name="nama"
-                           class="form-control"
-                           placeholder="Masukkan nama pemohon"
-                           required>
-                </div>
+</head>
 
-                <div class="mb-3">
-                    <label class="form-label">
-                        No. Pendaftaran
-                    </label>
+<body>
 
-                    <input type="text"
-                           name="no_pendaftaran"
-                           class="form-control"
-                           placeholder="Masukkan nombor pendaftaran"
-                           required>
-                </div>
+<div class="container mt-4">
 
-                <div class="mb-3">
-                    <label class="form-label">
-                        Kelas
-                    </label>
+    <!-- Tiga butang di bahagian atas -->
+    <div class="d-flex justify-content-end gap-2 mb-4">
 
-                    <input type="text"
-                           name="kelas"
-                           class="form-control"
-                           placeholder="Contoh: DIT4C"
-                           required>
-                </div>
+        <a href="index.php?sumber=session"
+           class="btn btn-primary">
+            Session
+        </a>
 
-                <div class="mb-3">
-                    <label class="form-label">
-                        Tarikh Cuti
-                    </label>
+        <a href="index.php?sumber=cookies"
+           class="btn btn-warning">
+            Cookies
+        </a>
 
-                    <input type="date"
-                           name="tarikh_cuti"
-                           class="form-control"
-                           required>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">
-                        Sebab Permohonan
-                    </label>
-
-                    <textarea name="sebab"
-                              class="form-control"
-                              rows="4"
-                              placeholder="Nyatakan sebab permohonan cuti"
-                              required></textarea>
-                </div>
-
-                <div class="d-grid">
-                    <button type="submit"
-                            class="btn btn-primary">
-                        Submit
-                    </button>
-                </div>
-
-            </form>
-
-        </div>
+        <a href="index.php?sumber=mysql"
+           class="btn btn-success">
+            MySQL
+        </a>
 
     </div>
 
+    <!-- Tajuk borang -->
+    <h2 class="text-center mb-4">
+        BORANG PERMOHONAN
+    </h2>
+
+    <h5 class="mb-4">
+        Permohonan Bangun Awal Pada Hari Cuti
+    </h5>
+
+    <form action="proses.php" method="POST">
+
+        <!-- Nama -->
+        <div class="mb-3">
+
+            <label class="form-label">
+                Nama Penuh
+                <span class="text-danger">*</span>
+            </label>
+
+            <input type="text"
+                   name="nama"
+                   class="form-control"
+                   value="<?php echo htmlspecialchars($nama, ENT_QUOTES, 'UTF-8'); ?>">
+
+            <?php if (isset($errors['nama'])) { ?>
+                <div class="text-danger">
+                    <?php echo $errors['nama']; ?>
+                </div>
+            <?php } ?>
+
+        </div>
+
+        <!-- Nombor Kad Pengenalan -->
+        <div class="mb-3">
+
+            <label class="form-label">
+                Nombor Kad Pengenalan
+                <span class="text-danger">*</span>
+            </label>
+
+            <input type="text"
+                   name="no_kp"
+                   class="form-control"
+                   value="<?php echo htmlspecialchars($no_kp, ENT_QUOTES, 'UTF-8'); ?>">
+
+            <?php if (isset($errors['no_kp'])) { ?>
+                <div class="text-danger">
+                    <?php echo $errors['no_kp']; ?>
+                </div>
+            <?php } ?>
+
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+
+            <label class="form-label">
+                E-mel
+                <span class="text-danger">*</span>
+            </label>
+
+            <input type="email"
+                   name="email"
+                   class="form-control"
+                   value="<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8'); ?>">
+
+            <?php if (isset($errors['email'])) { ?>
+                <div class="text-danger">
+                    <?php echo $errors['email']; ?>
+                </div>
+            <?php } ?>
+
+        </div>
+
+        <!-- Tarikh -->
+        <div class="mb-3">
+
+            <label class="form-label">
+                Tarikh Permohonan
+                <span class="text-danger">*</span>
+            </label>
+
+            <input type="date"
+                   name="tarikh"
+                   class="form-control"
+                   value="<?php echo htmlspecialchars($tarikh, ENT_QUOTES, 'UTF-8'); ?>">
+
+            <?php if (isset($errors['tarikh'])) { ?>
+                <div class="text-danger">
+                    <?php echo $errors['tarikh']; ?>
+                </div>
+            <?php } ?>
+
+        </div>
+
+        <!-- Sebab -->
+        <div class="mb-3">
+
+            <label class="form-label">
+                Sebab Permohonan
+                <span class="text-danger">*</span>
+            </label>
+
+            <textarea name="sebab"
+                      class="form-control"
+                      rows="3"><?php echo htmlspecialchars($sebab, ENT_QUOTES, 'UTF-8'); ?></textarea>
+
+            <?php if (isset($errors['sebab'])) { ?>
+                <div class="text-danger">
+                    <?php echo $errors['sebab']; ?>
+                </div>
+            <?php } ?>
+
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary">
+            Submit
+        </button>
+
+    </form>
+
 </div>
+
+</body>
+</html>
