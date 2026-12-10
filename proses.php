@@ -32,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         die("Sila lengkapkan semua maklumat.");
     }
 
-    // Simpan dalam Session
+    // Simpan  Session
     $_SESSION['permohonan'] = [
         'nama' => $nama,
         'no_pendaftaran' => $no_pendaftaran,
