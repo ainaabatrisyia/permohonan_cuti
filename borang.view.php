@@ -18,16 +18,22 @@
     <div class="card shadow-sm mx-auto" style="max-width: 600px;">
         <div class="card-body text-center p-4">
 
-            <h2 class="text-success fw-bold">Permohonan Berjaya!</h2>
+            <h2 class="text-success fw-bold">
+                Permohonan Berjaya!
+            </h2>
 
             <p>Terima kasih kerana membuat permohonan.</p>
 
             <hr>
 
             <p><strong>Nama:</strong> <?= papar($data['nama']); ?></p>
+
             <p><strong>No. Pendaftaran:</strong> <?= papar($data['no_pendaftaran']); ?></p>
+
             <p><strong>Kelas:</strong> <?= papar($data['kelas']); ?></p>
+
             <p><strong>Tarikh Cuti:</strong> <?= papar($data['tarikh_cuti']); ?></p>
+
             <p><strong>Sebab Permohonan:</strong> <?= papar($data['sebab']); ?></p>
 
             <hr>
@@ -49,7 +55,9 @@
 
     <form action="proses.php" method="POST">
 
-        <h2 class="text-center mb-4">Borang Permohonan Cuti</h2>
+        <h2 class="text-center mb-4">
+            Borang Permohonan Cuti
+        </h2>
 
         <div class="mb-3">
             <label class="form-label">Nama Pemohon</label>
@@ -81,7 +89,9 @@
         </div>
 
         <div class="d-grid">
-            <button type="submit" class="btn btn-primary">Submit</button>
+            <button type="submit" class="btn btn-primary">
+                Submit
+            </button>
         </div>
 
     </form>
