@@ -12,17 +12,17 @@ if ($conn->connect_error) {
 
 $conn->set_charset("utf8mb4");
 
-// Proses apabila borang dihantar
+// Semak borang dihantar
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    // Ambil data daripada borang
+    // Ambil maklumat
     $nama = trim($_POST['nama'] ?? '');
     $no_pendaftaran = trim($_POST['no_pendaftaran'] ?? '');
     $kelas = trim($_POST['kelas'] ?? '');
     $tarikh_cuti = $_POST['tarikh_cuti'] ?? '';
     $sebab = trim($_POST['sebab'] ?? '');
 
-    // Semak input
+    // Semak maklumat kosong
     if (
         $nama === '' ||
         $no_pendaftaran === '' ||
@@ -33,7 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         die("Sila lengkapkan semua maklumat.");
     }
 
-    // Simpan dalam Session
+    // Simpan Session
     $_SESSION['permohonan'] = [
         'nama' => $nama,
         'no_pendaftaran' => $no_pendaftaran,
@@ -42,7 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         'sebab' => $sebab
     ];
 
-    // Simpan dalam Cookies selama 30 hari
+    // Simpan Cookies 30 hari
     setcookie(
         'permohonan',
         json_encode($_SESSION['permohonan']),
@@ -50,7 +50,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         '/'
     );
 
-    // INSERT data ke MySQL
+    // Simpan ke MySQL
     $stmt = $conn->prepare(
         "INSERT INTO permohonan
         (nama, no_pendaftaran, kelas, tarikh_cuti, sebab)
@@ -73,9 +73,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt->close();
     $conn->close();
 
-    // Redirect ke index.php
+    // Kembali ke index
     header("Location: index.php?status=success");
     exit;
+
 }
 
 $conn->close();
